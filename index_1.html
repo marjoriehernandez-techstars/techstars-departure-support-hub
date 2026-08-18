@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Departure Support Hub | Techstars</title>
+<style>
+  :root {
+    --emerald: #059669;
+    --emerald-dark: #047857;
+    --emerald-light: #d1fae5;
+    --emerald-pale: #ecfdf5;
+    --black: #111111;
+    --white: #ffffff;
+    --gray-text: #374151;
+    --border-gray: #e5e7eb;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--white);
+    color: var(--black);
+    line-height: 1.6;
+  }
+
+  a { color: var(--emerald-dark); }
+  a:hover { color: var(--emerald); }
+
+  /* ---------- HERO / TITLE (black bg, white font) ---------- */
+  .hero {
+    background: var(--black);
+    color: var(--white);
+    padding: 64px 24px 48px;
+    text-align: center;
+    border-bottom: 4px solid var(--emerald);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: "";
+    position: absolute;
+    top: -60px;
+    right: -60px;
+    width: 220px;
+    height: 220px;
+    background: radial-gradient(circle, rgba(5,150,105,0.35) 0%, rgba(5,150,105,0) 70%);
+  }
+
+  .hero::after {
+    content: "";
+    position: absolute;
+    bottom: -80px;
+    left: -80px;
+    width: 260px;
+    height: 260px;
+    background: radial-gradient(circle, rgba(5,150,105,0.25) 0%, rgba(5,150,105,0) 70%);
+  }
+
+  .hero .eyebrow {
+    display: inline-block;
+    color: var(--emerald-light);
+    background: rgba(5,150,105,0.18);
+    border: 1px solid var(--emerald);
+    padding: 4px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+
+  .hero .logo {
+    display: block;
+    height: 48px;
+    width: auto;
+    margin: 0 auto 24px;
+  }
+
+  .hero h1 {
+    margin: 0 0 18px;
+    font-size: 2.4rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .hero .intro {
+    max-width: 680px;
+    margin: 0 auto;
+    color: #e5e7eb;
+    font-size: 1.05rem;
+  }
+
+
+  /* ---------- MENU BOXES (4 boxes, white bg) ---------- */
+  .menu-boxes-wrap {
+    background: var(--white);
+    padding: 36px 24px 6px;
+  }
+
+  .menu-boxes {
+    max-width: 760px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+
+  .menu-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    background: var(--white);
+    border: 1px solid var(--border-gray);
+    border-left: 3px solid var(--emerald);
+    border-radius: 8px;
+    padding: 9px 12px;
+    text-align: left;
+    color: var(--black);
+    font-weight: 600;
+    font-size: 0.78rem;
+    line-height: 1.25;
+    transition: all 0.15s ease;
+  }
+
+  .menu-box .num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--emerald-pale);
+    color: var(--emerald-dark);
+    font-size: 0.65rem;
+    font-weight: 700;
+    transition: all 0.15s ease;
+  }
+
+  .menu-box:hover {
+    background: var(--emerald);
+    color: var(--white);
+    border-left-color: var(--emerald-light);
+  }
+
+  .menu-box:hover .num {
+    background: rgba(255,255,255,0.2);
+    color: var(--white);
+  }
+
+  @media (max-width: 640px) {
+    .menu-boxes { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* ---------- THANK YOU + KICKOFF (white bg, after menu boxes) ---------- */
+  .thanks-wrap {
+    background: var(--white);
+    padding: 10px 24px 6px;
+  }
+
+  .thanks-box {
+    max-width: 900px;
+    margin: 0 auto;
+    background: var(--emerald-pale);
+    border: 1px solid var(--emerald-light);
+    border-left: 5px solid var(--emerald);
+    border-radius: 12px;
+    padding: 20px 24px;
+    color: var(--black);
+    font-size: 1rem;
+  }
+
+  .thanks-box strong {
+    color: var(--emerald-dark);
+  }
+
+  .kickoff-wrap {
+    background: var(--white);
+    padding: 16px 24px 8px;
+    text-align: center;
+  }
+
+  .kickoff-text {
+    max-width: 900px;
+    margin: 0 auto;
+    color: var(--gray-text);
+    font-style: italic;
+    font-size: 0.95rem;
+  }
+
+  /* ---------- MAIN CONTENT (white bg, black font) ---------- */
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 48px 24px 24px;
+  }
+
+  .section {
+    margin-bottom: 56px;
+    scroll-margin-top: 90px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    border-bottom: 3px solid var(--emerald);
+    padding-bottom: 10px;
+    margin-bottom: 8px;
+  }
+
+  .section-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 34px;
+    height: 34px;
+    background: var(--emerald);
+    color: var(--white);
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 1rem;
+  }
+
+  .section-header h2 {
+    margin: 0;
+    font-size: 1.6rem;
+    font-weight: 800;
+  }
+
+  .section-sub {
+    color: var(--gray-text);
+    margin: 10px 0 26px;
+    font-size: 0.98rem;
+  }
+
+  .guide-cta {
+    display: inline-block;
+    text-decoration: none;
+    background: var(--emerald);
+    color: var(--white);
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 12px 20px;
+    border-radius: 8px;
+    margin: -14px 0 26px;
+    box-shadow: 0 2px 6px rgba(5,150,105,0.3);
+    transition: all 0.15s ease;
+  }
+
+  .guide-cta:hover {
+    background: var(--emerald-dark);
+    color: var(--white);
+  }
+
+  .card {
+    background: var(--white);
+    border: 1px solid var(--border-gray);
+    border-left: 5px solid var(--emerald);
+    border-radius: 10px;
+    padding: 22px 24px;
+    margin-bottom: 20px;
+  }
+
+  .card h3 {
+    margin: 0 0 6px;
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: var(--black);
+  }
+
+  .card .tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--emerald-dark);
+    background: var(--emerald-pale);
+    border: 1px solid var(--emerald-light);
+    border-radius: 6px;
+    padding: 2px 8px;
+    margin-bottom: 10px;
+  }
+
+  .card ul, .card ol {
+    margin: 10px 0 0;
+    padding-left: 20px;
+  }
+
+  .card li {
+    margin-bottom: 8px;
+  }
+
+  .card li::marker {
+    color: var(--emerald);
+  }
+
+  .card p { margin: 10px 0 0; }
+
+  .card li ul {
+    margin: 8px 0 0;
+    padding-left: 18px;
+  }
+
+  .card li ul li {
+    margin-bottom: 6px;
+  }
+
+  /* contacts mini table */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin-top: 8px;
+  }
+
+  .contact-chip {
+    background: var(--emerald-pale);
+    border: 1px solid var(--emerald-light);
+    border-radius: 8px;
+    padding: 12px 14px;
+  }
+
+  .contact-chip strong { display: block; color: var(--black); font-size: 0.92rem; }
+  .contact-chip span { color: var(--gray-text); font-size: 0.88rem; }
+
+  /* tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-size: 0.92rem;
+  }
+
+  caption {
+    text-align: left;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  th {
+    background: var(--black);
+    color: var(--white);
+    text-align: left;
+    padding: 10px 14px;
+    font-size: 0.85rem;
+  }
+
+  th:first-child { border-radius: 8px 0 0 0; }
+  th:last-child { border-radius: 0 8px 0 0; }
+
+  td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border-gray);
+    vertical-align: top;
+  }
+
+  tr:nth-child(even) td {
+    background: var(--emerald-pale);
+  }
+
+  /* FAQ accordion */
+  .faq-group-title {
+    font-weight: 800;
+    color: var(--emerald-dark);
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    margin: 28px 0 12px;
+  }
+
+  details {
+    background: var(--white);
+    border: 1px solid var(--border-gray);
+    border-radius: 8px;
+    margin-bottom: 10px;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  details[open] {
+    border-color: var(--emerald);
+  }
+
+  summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 14px 18px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  summary::-webkit-details-marker { display: none; }
+
+  summary::after {
+    content: "+";
+    color: var(--white);
+    background: var(--emerald);
+    min-width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    flex-shrink: 0;
+  }
+
+  details[open] summary::after {
+    content: "–";
+  }
+
+  .details-body {
+    padding: 0 18px 16px;
+    color: var(--gray-text);
+    border-top: 1px solid var(--border-gray);
+    margin-top: -1px;
+    padding-top: 12px;
+  }
+
+  /* callout */
+  .callout {
+    background: var(--emerald-pale);
+    border: 1px solid var(--emerald-light);
+    border-left: 5px solid var(--emerald);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin: 18px 0;
+    font-size: 0.94rem;
+  }
+
+  .callout strong { color: var(--emerald-dark); }
+
+  /* contact section cards */
+  .people-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+  }
+
+  .person-card {
+    background: var(--white);
+    border: 1px solid var(--border-gray);
+    border-radius: 12px;
+    padding: 24px;
+    text-align: center;
+  }
+
+  .avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--emerald);
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.2rem;
+    margin: 0 auto 12px;
+  }
+
+  .person-card h3 { margin: 0 0 4px; font-size: 1.05rem; }
+  .person-card span { color: var(--gray-text); font-size: 0.88rem; }
+
+  footer {
+    background: var(--black);
+    color: #9ca3af;
+    text-align: center;
+    padding: 28px 24px;
+    font-size: 0.82rem;
+    border-top: 4px solid var(--emerald);
+  }
+
+  footer strong { color: var(--emerald-light); }
+
+  /* back to top */
+  .back-to-top {
+    display: block;
+    text-align: center;
+    margin: 8px 0 40px;
+    font-size: 0.85rem;
+    color: var(--emerald-dark);
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 1.7rem; }
+    .toc { gap: 8px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="top-anchor"></div>
+<header class="hero">
+  <img class="logo" src="data:image/png;base64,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" alt="Techstars">
+  <h1>Departure Support Hub</h1>
+  <p class="intro">
+    We know there's a lot to think about when leaving Techstars. Our goal is to make the
+    practical side of your departure as clear and straightforward as possible. This guide
+    walks through what to expect, the actions you'll need to take, and the resources
+    available to support you as you plan your next chapter.
+  </p>
+</header>
+
+<div class="menu-boxes-wrap">
+  <nav class="menu-boxes">
+    <a class="menu-box" href="#exit-logistics"><span class="num">1</span>Exit Logistics</a>
+    <a class="menu-box" href="#career-transition"><span class="num">2</span>Career Transition Resources</a>
+    <a class="menu-box" href="#faq"><span class="num">3</span>FAQ</a>
+    <a class="menu-box" href="#contact"><span class="num">4</span>Contact</a>
+  </nav>
+</div>
+
+<div class="thanks-wrap">
+  <div class="thanks-box">
+    <strong>Thank you</strong> — you helped build this place, and what you built doesn't
+    leave when you do. We're grateful for everything you brought to Techstars, and wish you
+    all the best in what's ahead.
+  </div>
+</div>
+
+<div class="kickoff-wrap">
+  <p class="kickoff-text">Let's start with the practical side of things, so you can get that settled and focus your energy on what's ahead.</p>
+</div>
+
+<main>
+
+  <!-- 1. EXIT LOGISTICS -->
+  <section class="section" id="exit-logistics">
+    <div class="section-header">
+      <span class="section-number">1</span>
+      <h2>Exit Logistics</h2>
+    </div>
+    <p class="section-sub">The practical steps and dates around your departure — once these are squared away, the rest of this guide is about what comes next for you.</p>
+
+    <div class="card">
+      <span class="tag">Pay</span>
+      <h3>Final Pay &amp; PTO</h3>
+      <ul>
+        <li><strong>Final wages:</strong> paid per your state's guidelines — People &amp; Culture will confirm the exact date with you.</li>
+        <li><strong>Separation agreement payments:</strong> follow the timeframe set out in that document.</li>
+        <li><strong>Outstanding expenses:</strong> submit through Expensify by your last day of employment.</li>
+        <li><strong>PTO payout:</strong> paid out in all countries with PTO accrual except the US — if you're US-based, PTO payout does not apply.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <span class="tag">Benefits</span>
+      <h3>Benefits Continuation</h3>
+      <div class="callout"><strong>Note:</strong> this section applies to US-based employees, with the exception of the ThrivePass wellness stipend, which applies globally.</div>
+      <ul>
+        <li><strong>Coverage end date:</strong> medical, dental, and vision coverage ends on the last day of the month in which you terminate. (US)</li>
+        <li><strong>COBRA (medical, dental &amp; vision):</strong> if you wish to continue your group medical, dental, or vision coverage at your own expense, you may enroll in COBRA for up to 18 months. Techstars covers the full premium for 2 months following departure; after that, you can continue coverage at your own expense. (US)
+          <ul>
+            <li><strong>How to enroll:</strong> the vendor, Discovery Benefits, will mail your COBRA paperwork within 2–3 weeks of your termination date. You must enroll within 60 days of your coverage end date.</li>
+            <li><strong>Expedited enrollment:</strong> to enroll before the paperwork arrives in the mail, wait until after your last day and contact Wex at the number provided below.</li>
+            <li><strong>Management:</strong> you can manage your account at <a href="https://www.discoverybenefits.com" target="_blank" rel="noopener">discoverybenefits.com</a>.</li>
+          </ul>
+        </li>
+        <li><strong>Life insurance:</strong> voluntary life insurance can be converted to an individual policy within 31 days of termination. Group term life, short-term disability, and long-term disability coverage end on your termination date. (US)</li>
+        <li><strong>FSA (healthcare &amp; dependent care):</strong> payroll contributions stop on your final paycheck. You cannot incur new expenses after your termination date. Submit claims for eligible expenses incurred before your termination via <a href="https://www.discoverybenefits.com" target="_blank" rel="noopener">discoverybenefits.com</a> within 90 days of leaving. (US)</li>
+        <li><strong>HSA:</strong> your funds, including past Techstars contributions, are yours to keep — maintain the account or roll it over. (US)</li>
+        <li><strong>ThrivePass wellness stipend:</strong> submit any spending at least 2 business days before your last day; reimbursed directly by ThrivePass. (Global)</li>
+        <li><strong>401(k):</strong> employer contributions vest over 3 years. Balances over $5,000 can stay in your account; balances under $5,000 must be distributed within 30 days (rollover or cash out), or Techstars may initiate the distribution. (US)</li>
+      </ul>
+
+      <p style="margin-top:18px;"><strong>Who to contact</strong></p>
+      <div class="contact-grid">
+        <div class="contact-chip"><strong>Wex (COBRA, FSA):</strong><span>1-866-451-3399</span></div>
+        <div class="contact-chip"><strong>Guardian (life insurance conversion):</strong><span>1-888-600-1600</span></div>
+        <div class="contact-chip"><strong>Empower (401(k)):</strong><span>1-800-338-4015</span></div>
+        <div class="contact-chip"><strong>HSA Bank (HSA questions):</strong><span>1-800-357-6246</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="tag">Equity</span>
+      <h3>Techstars Incentive Plan (TIP)</h3>
+      <ul>
+        <li><strong>Vesting after departure:</strong> if your full-time employment ends, you keep 100% of your vested TIP units for 2 years, then forfeit 25% each year after that — fully forfeited after 5 years.</li>
+        <li><strong>Payout:</strong> if there's a liquidity event, vested units are paid out alongside shareholders, subject to Board approval at the time.</li>
+        <li><strong>Your specific details:</strong> individual TIP details are personal — view your plan documents in <a href="https://login.app.carta.com/credentials/login/?app_id=52bb23aa-5b01-4250-9a1f-037ffd754470&amp;next_url=https%3A//app.carta.com/accounts/login/" target="_blank" rel="noopener">Carta</a> (Overview → View Details), not on this page.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <span class="tag">Assets</span>
+      <h3>Equipment &amp; Access</h3>
+      <ul>
+        <li><strong>Laptop:</strong> you keep your Techstars laptop at no cost. IT will coordinate a specific date/time to wipe company systems and data from it.</li>
+        <li><strong>Before the wipe:</strong> back up any personal files or contacts.</li>
+        <li><strong>Systems access:</strong> full access typically continues through your last day. After that, you may retain limited email and Slack access (public channels) if agreed conditions are met — confirm your specific timeline with your manager or People &amp; Culture.</li>
+        <li><strong>Shared assets:</strong> if you own/manage a Google Group or have Google or Zoom recordings that need to be transferred, flag this with your manager before your last day.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <span class="tag">Legal</span>
+      <h3>Paperwork &amp; Legal</h3>
+      <ul>
+        <li><strong>Separation agreement:</strong> shared directly with you — sign and return per the instructions provided.</li>
+        <li><strong>Ongoing obligations:</strong> NDA, non-solicit, and confidentiality continue per the agreement you originally signed.</li>
+        <li><strong>Update your info:</strong> confirm your personal email, mailing address, and phone number in UKG before you leave, so we can reach you with any follow-up documents.</li>
+        <li><strong>Unemployment insurance:</strong> the U.S. Department of Labor's unemployment insurance programs provide unemployment benefits to eligible workers who become unemployed through no fault of their own and meet certain other eligibility requirements. Each state sets its own unemployment insurance benefits eligibility guidelines, which can be found <a href="https://www.careeronestop.org/LocalHelp/UnemploymentBenefits/find-unemployment-benefits.aspx" target="_blank" rel="noopener">here</a>. To receive unemployment insurance benefits, you need to file a claim with the unemployment insurance program in the state where you worked. Depending on the state, claims may be filed in person, by telephone, or online. (US)</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <span class="tag">Timeline</span>
+      <h3>Timeline Summary</h3>
+      <table>
+        <thead>
+          <tr><th>When</th><th>What happens</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Last day of employment</td><td>Final systems access, expense submission deadline (Expensify), last day to use ThrivePass funds</td></tr>
+          <tr><td>Last day of that month</td><td>Medical/dental/vision coverage ends</td></tr>
+          <tr><td>2–3 weeks after departure</td><td>COBRA paperwork arrives by mail from Wex; HSA info arrives from HSA Bank</td></tr>
+          <tr><td>Within 31 days</td><td>Deadline to convert voluntary life insurance via Guardian</td></tr>
+          <tr><td>Within 60 days of coverage ending</td><td>Deadline to enroll in COBRA</td></tr>
+          <tr><td>90 days post-departure</td><td>Deadline to file FSA reimbursements for pre-departure expenses</td></tr>
+          <tr><td>After signing the separation agreement (US)</td><td>Separation pay issued within 10 business days of your signed agreement</td></tr>
+          <tr><td>After signing the separation agreement (Global)</td><td>Separation pay issued at the end of the month following your executed mutual termination agreement</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <a class="back-to-top" href="#top-anchor">↑ Back to top</a>
+  </section>
+
+  <!-- 2. CAREER TRANSITION RESOURCES -->
+  <section class="section" id="career-transition">
+    <div class="section-header">
+      <span class="section-number">2</span>
+      <h2>Career Transition Resources</h2>
+    </div>
+    <p class="section-sub">Support as you look toward what's next.</p>
+    <a class="guide-cta" href="https://docs.google.com/presentation/d/1AXwangsctTzmgsthn_02WkMga835nNBuNcp23UU6J7g/edit?slide=id.g24978451ebc_0_0#slide=id.g24978451ebc_0_0" target="_blank" rel="noopener">📘 View our full Career Transition Guide →</a>
+
+    <div class="card">
+      <span class="tag">Quick wins</span>
+      <h3>Immediate Next Steps</h3>
+      <p>A few quick wins for your resume and LinkedIn before you start applying:</p>
+
+      <p style="margin-top:16px;"><strong>Resume</strong></p>
+      <ul>
+        <li>Lead with impact, not duties — swap "managed X" for "improved X by Y%," with real numbers, dollar amounts, team sizes, or timeframes wherever you can.</li>
+        <li>Tailor it per role. Pull keywords straight from the job description — many companies filter applications through automated systems before a person ever sees the resume.</li>
+        <li>Keep it to 1–2 pages. Lead with your most recent, most relevant experience, and trim anything more than 10–15 years old unless it's directly relevant.</li>
+      </ul>
+
+      <p style="margin-top:16px;"><strong>LinkedIn</strong></p>
+      <ul>
+        <li>Update your headline and "About" section first — that's what shows up in search results and recruiter searches.</li>
+        <li>Consider turning on "Open to Work" — you can limit visibility to recruiters only if you'd rather not make it public.</li>
+        <li>Ask for recommendations from managers or peers now, while the working relationship is still fresh.</li>
+        <li>A short, forward-looking post about your transition can help — LinkedIn tends to boost visibility of posts like this to your network right when you need it most.</li>
+      </ul>
+
+      <p style="margin-top:16px;"><strong>Talking about your departure</strong></p>
+      <p>Keep it neutral and forward-facing, regardless of the circumstances — something like "after 4 years at Techstars, I'm looking for my next opportunity in X" works well. Keeping the focus on your experience, accomplishments, and future goals helps create a positive impression with prospective employers and keeps the conversation centered on your next chapter.</p>
+    </div>
+
+    <div class="card">
+      <span class="tag">Network</span>
+      <h3>Job Search Support</h3>
+      <ul>
+        <li>Access to the <a href="https://jobs.techstars.com/companies?__hstc=179629243.862d6eced7c3a4ae0864a9cf4155f374.1782152171367.1784239072007.1784245462663.56&amp;__hssc=179629243.1.1784245462663&amp;__hsfp=143c38c4ead2932c5805bba8a2d90e8f" target="_blank" rel="noopener">Techstars network and portfolio company job boards</a>.</li>
+        <li>Weekly meetings with David, Sabrina and portfolio companies with open positions. If you want a more regular meeting, or would like an one-off meeting, just ask.</li>
+        <li>We are also putting together a talent roster to share with our network and portfolio, with your permission. Abby will reach out directly for your permission prior to finalizing the roster.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <span class="tag">References</span>
+      <h3>References</h3>
+      <p>Reference checks are centralized through the People team to keep the information shared consistent — please don't ask former managers to provide references directly. Have any reference check requests sent to <a href="mailto:people@techstars.com">people@techstars.com</a>.</p>
+    </div>
+
+    <div class="card">
+      <span class="tag">Community</span>
+      <h3>Staying Connected</h3>
+      <p>Join the <a href="https://xtechstars.slack.com/join/shared_invite/zt-ird9xieo-i4TXJIKaGdGIgkHxDhdz2w#/shared-invite/email" target="_blank" rel="noopener">xTechstars Slack channel</a> to stay connected with Techstars alumni, the company, and hear about future events.</p>
+    </div>
+
+    <div class="card">
+      <span class="tag">Pending</span>
+      <h3>Wellbeing</h3>
+      <p>Pending: checking with our wellbeing provider on what, if anything, remains available after you're off payroll — this section will be updated once confirmed.</p>
+    </div>
+
+    <a class="back-to-top" href="#top-anchor">↑ Back to top</a>
+  </section>
+
+  <!-- 3. FAQ -->
+  <section class="section" id="faq">
+    <div class="section-header">
+      <span class="section-number">3</span>
+      <h2>FAQ</h2>
+    </div>
+    <p class="section-sub">Starter questions — edit to match what People &amp; Culture actually gets asked.</p>
+
+    <div class="faq-group-title">Company Strategy</div>
+
+    <details>
+      <summary>Why is the company reducing its workforce?</summary>
+      <div class="details-body">
+        <p>Over the past two years we have reshaped how Techstars operates. We have gotten sharper about where we put our energy, which means choosing to do fewer things and to do those properly. The roles ending today are attached to work we have decided to stop, not to people who fell short.</p>
+        <p>Alongside that, the tools we build for founders have started to change how we work internally. Techstars_os and Techstars_fin were built to help portfolio companies do more with less, and it turns out they let us do the same. Our rebuilt website is one small, visible example of work that used to take longer and take more of us. That is part of how a more focused Techstars operates. It is not the reason anyone is leaving.</p>
+        <p>This was a decision about focus, and about running Techstars responsibly so it is strong for the founders who will count on us for decades to come.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Is this a sign of broader economic hardship at the company?</summary>
+      <div class="details-body">
+        <p>No. We hold real cash and we are making this change from a position of choice. We are doing it now precisely so we do not have to do it from a position of necessity later.</p>
+      </div>
+    </details>
+
+    <div class="faq-group-title">Role Specific</div>
+
+    <details>
+      <summary>When exactly will I get my last paycheck?</summary>
+      <div class="details-body"><p>Final regular wages are paid per your state's guidelines. Separation agreement payments follow the timeframe in that document.</p></div>
+    </details>
+
+    <details>
+      <summary>What happens to my health insurance?</summary>
+      <div class="details-body"><p>Coverage ends on the last day of the month you terminate. You'll enroll in COBRA through Wex to continue it — see <a href="#exit-logistics">Benefits Continuation</a> above for deadlines.</p></div>
+    </details>
+
+    <details>
+      <summary>Can I keep my laptop?</summary>
+      <div class="details-body"><p>Yes — your laptop is yours to keep at no cost, once IT wipes it of Techstars systems.</p></div>
+    </details>
+
+    <details>
+      <summary>Who do I contact if I have more questions after I've left?</summary>
+      <div class="details-body"><p>Reach out to Abby Cowburn or Marjorie Hernandez — see <a href="#contact">Contact</a> below.</p></div>
+    </details>
+
+    <details>
+      <summary>Will Techstars confirm my employment to a future employer?</summary>
+      <div class="details-body"><p>Yes — reference checks are centralized through the People team. Have requests sent to <a href="mailto:people@techstars.com">people@techstars.com</a> rather than to a former manager directly.</p></div>
+    </details>
+
+    <details>
+      <summary>What is a separation agreement?</summary>
+      <div class="details-body"><p>A contract detailing the compensation package provided in exchange for termination. It outlines rights, responsibilities, and eligibility for benefits, and generally includes severance pay and health benefits in exchange for a signed legal release.</p></div>
+    </details>
+
+    <details>
+      <summary>Do I need to sign documents to receive severance pay?</summary>
+      <div class="details-body"><p>Yes — you must sign within the stated timeframe in your agreement to receive severance payments.</p></div>
+    </details>
+
+    <details>
+      <summary>What happens if I don't respond by the deadline?</summary>
+      <div class="details-body"><p>The discussed separation pay may be revoked, even though the termination remains effective.</p></div>
+    </details>
+
+    <details>
+      <summary>Does severance pay impact unemployment benefits?</summary>
+      <div class="details-body"><p>This varies by state — check your state's Department of Labor website for specifics.</p></div>
+    </details>
+
+    <details>
+      <summary>Can I still apply for future roles after signing a severance agreement?</summary>
+      <div class="details-body"><p>Yes — you remain free to review open roles and apply at any time.</p></div>
+    </details>
+
+    <details>
+      <summary>Can I tell colleagues I've been let go?</summary>
+      <div class="details-body"><p>No information about individual separation agreements is shared broadly — details remain confidential between you and the company.</p></div>
+    </details>
+
+    <details>
+      <summary>What happens to my work once I leave?</summary>
+      <div class="details-body"><p>Your manager works with you to identify outstanding projects and deliverables, and ensure work is finished or transitioned before your last day.</p></div>
+    </details>
+
+    <details>
+      <summary>Will external stakeholders be notified of my exit?</summary>
+      <div class="details-body"><p>Your manager will ensure necessary external stakeholders are notified of the transition in a timely manner.</p></div>
+    </details>
+
+    <a class="back-to-top" href="#top-anchor">↑ Back to top</a>
+  </section>
+
+  <!-- 4. CONTACT -->
+  <section class="section" id="contact">
+    <div class="section-header">
+      <span class="section-number">4</span>
+      <h2>Contact</h2>
+    </div>
+    <p class="section-sub">Questions after you've left? Reach out any time.</p>
+
+    <div class="people-grid">
+      <div class="person-card">
+        <div class="avatar">AC</div>
+        <h3>Abby Cowburn</h3>
+        <span><a href="mailto:abby.cowburn@techstars.com">abby.cowburn@techstars.com</a></span>
+      </div>
+      <div class="person-card">
+        <div class="avatar">MH</div>
+        <h3>Marjorie Hernandez</h3>
+        <span><a href="mailto:marjorie.hernandez@techstars.com">marjorie.hernandez@techstars.com</a></span>
+      </div>
+    </div>
+
+    <div class="callout" style="margin-top:20px;">You can always reach out to <a href="mailto:people@techstars.com">people@techstars.com</a> as well.</div>
+  </section>
+
+</main>
+
+<footer>
+  Techstars Departure Support Hub
+</footer>
+
+</body>
+</html>
